@@ -13,5 +13,7 @@ Last updated: 2026-12-19
 
 ## Hosted Service (For Approved Groups/Teams)
 - Only the data necessary to operate a group's savings tracker is stored (trip settings, participant names/identifiers, optional reminder email addresses, transaction logs, and reminder audit records).
+- Launching the Mini App shares only Telegram's standard verified profile fields (ID, display name, optional `@username`, avatar, language) to link your account and keep mentions accurate.
+- Optional **Telethon Auto-Inspection** is strictly opt-in for workspace owners: phone numbers, OTP codes, and 2FA passwords are never logged or retained in the cloud database, and encrypted session files on the companion relay can be disconnected and permanently wiped at any time from **Admin → Team**.
 - Non-admin members cannot view other members' email addresses, phone numbers, or admin logs.
 - Group admins can export their trip data as CSV or request full deletion at any time via a private request.

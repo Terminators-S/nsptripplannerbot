@@ -19,6 +19,10 @@ Organizing a class or team trip usually turns into messy spreadsheets, lost bank
 - **Live Leaderboard** — motivates the team with progress bars, tie-breaks by who hits 100% first, and privacy controls (`full` / `initials` / `first` name or admin-only).
 - **Automated Payment Tracking** — converts KHR/USD automatically, matches payers (English & Khmer names), prevents duplicates, and routes unknown payers to an admin reconciliation queue.
 - **Smart Reminders** — sends targeted Telegram mentions (using stable user IDs even when `@usernames` change) plus styled HTML emails with QR code attachment.
+- **Multi-Workspace Enterprise Isolation** — run unlimited isolated class/team groups with Owner / Treasurer / Member RBAC, guided onboarding, live 7-step setup checklist, immutable audit trail, and safe workspace undo/delete.
+- **Direct Mini App Launchers & Localization** — configurable English, Khmer, or bilingual group messages, reply routing (`group` / `DM fallback` / `DM only`), quiet mode, auto-delete timers, and direct Mini App launch buttons inside groups.
+- **QR Upload & Smart Reminders** — upload a payment QR image right inside the Mini App (or via `/setqr`), automatically included in Telegram group reminders and HTML SMTP emails, with live **Delivery Tracking** for emails & `@mentions`.
+- **Optional Self-Service Auto-Inspection** — workspace owners can opt into encrypted, per-workspace bank-bot receipt monitoring directly from **Admin → Team** (with immediate payload scrubbing and one-tap disconnect & wipe).
 - **Zero-downtime Admin Settings** — manage groups, minimum thresholds, exchange rates, templates, and celebration alerts straight from the Telegram Mini App.
 - **Reusable Multi-Trip Campaigns** — run unlimited trips (`draft`, `active`, `completed`, `archived`) and clone rosters with one tap.
 

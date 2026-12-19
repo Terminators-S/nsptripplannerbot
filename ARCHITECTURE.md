@@ -71,4 +71,6 @@ flowchart TB
 - **Privacy by Default** — non-admin users never see other members' email addresses, phone numbers, admin tools, or internal relay health.
 - **User-Locked Group Buttons** — group menu buttons are bound to the requester (or admins) with anti-spam rate limiting.
 - **Durable Retry Queue** — temporary network outages queue events locally and replay them automatically once connectivity returns.
+- **Encrypted Optional Pairing** — self-service companion sessions are paired over a scrubbed, short-lived command queue (no new public inbound ports), stored encrypted at rest, strictly scoped to one workspace's group, and wipeable on demand.
 - **Bounded Rotating Logs** — companion relay logs rotate automatically to prevent runaway disk growth.
+- **Lean Cloud Storage** — inline QR payloads used for outbound emails are automatically cleared once delivery is confirmed.
