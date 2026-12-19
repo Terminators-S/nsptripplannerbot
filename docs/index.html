@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>NSPTripPlannerBot — Interactive Demo</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #141c2f;
+      --surface-2: rgba(148, 163, 184, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #0ea5e9;
+      --border: rgba(148, 163, 184, 0.18);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .banner {
+      background: linear-gradient(90deg, #1d4ed8, #0284c7);
+      color: #fff;
+      font-size: 12px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .banner a { color: #e0f2fe; font-weight: 700; text-decoration: underline; }
+    .app { max-width: 720px; margin: 0 auto; padding: 14px 14px 92px; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-hero {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff;
+      border: none;
+    }
+    .card-hero .muted { color: rgba(255,255,255,0.82); }
+    .card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 13px; margin-bottom: 10px; }
+    .muted { color: var(--muted); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 560px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; }
+    .kpi-label { font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .kpi-value { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .track { height: 9px; background: rgba(255,255,255,0.24); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+    .track.subtle { background: var(--surface-2); height: 6px; margin: 6px 0 0; }
+    .fill { height: 100%; background: #fff; border-radius: 999px; transition: width 0.25s ease; }
+    .fill.accent { background: var(--accent); }
+    .fill.success { background: var(--success); }
+    .list > .item + .item { border-top: 1px solid var(--border); }
+    .item { padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .item-main { flex: 1; min-width: 0; }
+    .item-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-sub { font-size: 12px; color: var(--muted); }
+    .badge { width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); font-weight: 800; font-size: 12px; flex-shrink: 0; }
+    .pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-2); }
+    .pill.success { background: rgba(16,185,129,0.16); color: var(--success); }
+    .pill.warning { background: rgba(245,158,11,0.16); color: var(--warning); }
+    .pill.danger { background: rgba(239,68,68,0.16); color: var(--danger); }
+    .pill.accent { background: rgba(59,130,246,0.18); color: #60a5fa; }
+    .btn { border: none; border-radius: 10px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.35); }
+    .btn.white { background: #fff; color: #1d4ed8; }
+    .btn.sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
+    .btn.full { width: 100%; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .chip { white-space: nowrap; border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label.fl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 13px; font-family: inherit;
+    }
+    .sheet-wrap { overflow-x: auto; }
+    table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 11.5px; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { font-size: 10.5px; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+    .sticky { position: sticky; left: 0; background: var(--surface); z-index: 2; text-align: left; border-right: 1px solid var(--border); min-width: 135px; }
+    .cur { background: rgba(59,130,246,0.14); }
+    .has { color: var(--success); font-weight: 700; }
+    .nav {
+      position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+    }
+    .nav button { flex: 1; background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav button.active { color: var(--accent); }
+    .nav span.ico { font-size: 16px; }
+    .toast {
+      position: fixed; top: 44px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 60;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--success); margin-right: 4px; }
+    .note-box { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 10px; padding: 10px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>🧪 <b>Interactive Demo</b> — Fictional sample data running 100% locally in your browser.</span>
+    <span><a href="https://github.com/Terminators-S/nsptripplannerbot">Docs &amp; Feedback</a></span>
+  </div>
+  <div id="toast" class="toast" style="display:none"></div>
+  <div class="app" id="app"></div>
+  <nav class="nav" id="nav"></nav>
+
+  <script>
+    const INITIAL_STATE = () => ({
+      tab: 'overview',
+      adminTab: 'trips',
+      txFilter: 'all',
+      sheetSearch: '',
+      currentWeek: 6,
+      trip: {
+        name: 'Mountain Retreat 2027 (Demo)',
+        startDate: '2026-11-09',
+        goal: 50,
+        weekly: 5,
+        currency: 'USD',
+        rate: 4000,
+      },
+      settings: {
+        minUsd: 0.25,
+        minKhr: 1000,
+        celebration: true,
+        allowForwarded: false,
+        nameMode: 'full',
+        rankingMode: 'total',
+        identitySyncSec: 900,
+        smtpPollSec: 20,
+      },
+      members: [
+        { id: 1, name: 'Alice Carter', email: 'alice@example.com', tg: '@alice_demo', customGoal: null },
+        { id: 2, name: 'Dara Lim', email: 'dara@example.com', tg: '@dara_demo', customGoal: null },
+        { id: 3, name: 'Maya Chen', email: 'maya@example.com', tg: '@maya_demo', customGoal: null },
+        { id: 4, name: 'Vichea Noun', email: 'vichea@example.com', tg: '@vichea_demo', customGoal: null },
+        { id: 5, name: 'Sreyneang Pich', email: 'srey@example.com', tg: '@srey_demo', customGoal: null },
+        { id: 6, name: 'Ben Nguyen', email: 'ben@example.com', tg: '@ben_demo', customGoal: 40 },
+        { id: 7, name: 'Lina Roth', email: 'lina@example.com', tg: '@lina_demo', customGoal: null },
+        { id: 8, name: 'Kosal Meas', email: 'kosal@example.com', tg: '@kosal_demo', customGoal: null },
+      ],
+      txs: [
+        { id: 101, mid: 1, week: 1, date: '2026-11-10', amt: 15, curr: 'USD', bank: 'Bank Transfer', sender: 'ALICE CARTER', trxId: 'DEMO1001' },
+        { id: 102, mid: 1, week: 3, date: '2026-11-24', amt: 20, curr: 'USD', bank: 'Bank Transfer', sender: 'ALICE CARTER', trxId: 'DEMO1002' },
+        { id: 103, mid: 1, week: 5, date: '2026-12-08', amt: 15, curr: 'USD', bank: 'Bank Transfer', sender: 'ALICE CARTER', trxId: 'DEMO1003' },
+        { id: 104, mid: 2, week: 1, date: '2026-11-11', amt: 40000, curr: 'KHR', bank: 'Bakong QR', sender: 'DARA LIM', trxId: 'DEMO1004' },
+        { id: 105, mid: 2, week: 3, date: '2026-11-25', amt: 15, curr: 'USD', bank: 'Bank Transfer', sender: 'DARA LIM', trxId: 'DEMO1005' },
+        { id: 106, mid: 2, week: 5, date: '2026-12-09', amt: 15, curr: 'USD', bank: 'Bank Transfer', sender: 'DARA LIM', trxId: 'DEMO1006' },
+        { id: 107, mid: 3, week: 2, date: '2026-11-16', amt: 20, curr: 'USD', bank: 'Bank Transfer', sender: 'MAYA CHEN', trxId: 'DEMO1007' },
+        { id: 108, mid: 3, week: 4, date: '2026-12-01', amt: 15, curr: 'USD', bank: 'Bank Transfer', sender: 'MAYA CHEN', trxId: 'DEMO1008' },
+        { id: 109, mid: 4, week: 1, date: '2026-11-12', amt: 10, curr: 'USD', bank: 'Bank Transfer', sender: 'VICHEA NOUN', trxId: 'DEMO1009' },
+        { id: 110, mid: 4, week: 3, date: '2026-11-26', amt: 15, curr: 'USD', bank: 'Cash (Admin)', sender: 'VICHEA NOUN', trxId: 'MANUAL-1' },
+        { id: 111, mid: 5, week: 2, date: '2026-11-17', amt: 60000, curr: 'KHR', bank: 'Bakong QR', sender: 'SREYNEANG PICH', trxId: 'DEMO1011' },
+        { id: 112, mid: 5, week: 6, date: '2026-12-16', amt: 10, curr: 'USD', bank: 'Bank Transfer', sender: 'SREYNEANG PICH', trxId: 'DEMO1012' },
+        { id: 113, mid: 6, week: 1, date: '2026-11-10', amt: 40, curr: 'USD', bank: 'Bank Transfer', sender: 'BEN NGUYEN', trxId: 'DEMO1013' },
+        { id: 114, mid: 7, week: 2, date: '2026-11-18', amt: 10, curr: 'USD', bank: 'Bank Transfer', sender: 'LINA ROTH', trxId: 'DEMO1014' },
+        { id: 115, mid: 8, week: 4, date: '2026-12-02', amt: 5, curr: 'USD', bank: 'Bank Transfer', sender: 'KOSAL MEAS', trxId: 'DEMO1015' },
+        { id: 116, mid: null, week: 6, date: '2026-12-17', amt: 10, curr: 'USD', bank: 'Bank Transfer', sender: 'J. MEAS (UNKNOWN)', trxId: 'DEMO1016' },
+      ],
+      nextId: 200,
+    });
+
+    let state = INITIAL_STATE();
+    const money = (n) => Number(n || 0).toFixed(2);
+    const usdOf = (tx) => tx.curr === 'KHR' ? Math.round((tx.amt / state.trip.rate) * 100) / 100 : Number(tx.amt);
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
+
+    function fmtName(name) {
+      if (state.settings.nameMode === 'first') return name.split(' ')[0];
+      if (state.settings.nameMode === 'initials') return name.split(' ').map((p,i)=>i===0?p:p[0]+'.').join(' ');
+      return name;
+    }
+
+    function compute() {
+      const expected = Math.min(state.currentWeek * state.trip.weekly, state.trip.goal);
+      const paidBy = {};
+      const weeksBy = {};
+      let collected = 0;
+      let unmatched = 0;
+      state.txs.forEach(tx => {
+        const u = usdOf(tx);
+        collected += u;
+        if (!tx.mid) { unmatched++; return; }
+        paidBy[tx.mid] = Math.round(((paidBy[tx.mid] || 0) + u) * 100) / 100;
+        weeksBy[tx.mid] = weeksBy[tx.mid] || {};
+        weeksBy[tx.mid][tx.week] = Math.round(((weeksBy[tx.mid][tx.week] || 0) + u) * 100) / 100;
+      });
+      const members = state.members.map(m => {
+        const goal = m.customGoal || state.trip.goal;
+        const paid = paidBy[m.id] || 0;
+        const exp = Math.min(expected, goal);
+        const shortfall = Math.max(0, Math.round((exp - paid) * 100) / 100);
+        const pct = Math.min(100, Math.round((paid / goal) * 1000) / 10);
+        const done = paid >= goal - 0.009;
+        return { ...m, goal, paid, exp, shortfall, pct, done, weeks: weeksBy[m.id] || {} };
+      });
+      const totalGoal = members.reduce((s,m) => s + m.goal, 0);
+      const ranking = [...members].sort((a,b) =>
+        state.settings.rankingMode === 'percent' ? b.pct - a.pct : Math.min(b.paid,b.goal) - Math.min(a.paid,a.goal)
+      );
+      return {
+        expected,
+        collected: Math.round(collected * 100) / 100,
+        totalGoal: Math.round(totalGoal * 100) / 100,
+        pct: totalGoal ? Math.min(100, Math.round((collected / totalGoal) * 1000) / 10) : 0,
+        doneCount: members.filter(m => m.done).length,
+        behindCount: members.filter(m => !m.done && m.shortfall >= 0.05).length,
+        unmatched,
+        members,
+        ranking,
+      };
+    }
+
+    function downloadCsv() {
+      const c = compute();
+      const head = ['#','Name','Email','Paid (USD)','Goal (USD)','Shortfall','Status','W1','W2','W3','W4','W5','W6'];
+      const lines = [head.join(',')];
+      c.members.forEach((m,i) => {
+        const ws = [1,2,3,4,5,6].map(w => m.weeks[w] ? money(m.weeks[w]) : '');
+        lines.push([i+1, `"${m.name}"`, m.email, money(m.paid), money(m.goal), money(m.shortfall), m.done?'DONE':'OPEN', ...ws].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'demo_savings_sheet.csv';
+      a.click();
+      showToast('Demo CSV exported!');
+    }
+
+    function render() {
+      const c = compute();
+      const me = c.members[2] || c.members[0]; // Pretend visitor is Maya Chen
+      const app = document.getElementById('app');
+
+      let body = `
+        <div class="header">
+          <div>
+            <h1>${esc(state.trip.name)}</h1>
+            <p>Week ${state.currentWeek} · Expected $${money(c.expected)} / $${money(state.trip.goal)} goal</p>
+          </div>
+          <div class="row" style="gap:6px">
+            <button class="btn secondary sm" onclick="document.body.classList.toggle('light')" title="Theme">◐</button>
+            <button class="btn secondary sm" onclick="state=INITIAL_STATE();render();showToast('Demo reset!')">Reset</button>
+          </div>
+        </div>
+      `;
+
+      if (state.tab === 'overview') {
+        body += `
+          <div class="card card-hero">
+            <div class="row">
+              <div>
+                <div class="muted" style="font-size:11px;font-weight:700">TOTAL POOL SAVED</div>
+                <div style="font-size:30px;font-weight:900;letter-spacing:-0.03em">$${money(c.collected)}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="muted" style="font-size:11px">Target Pool</div>
+                <div style="font-size:17px;font-weight:700">$${money(c.totalGoal)}</div>
+              </div>
+            </div>
+            <div class="track"><div class="fill" style="width:${c.pct}%"></div></div>
+            <div class="row" style="font-size:12px">
+              <span>${c.pct}% funded</span>
+              <span>${c.doneCount} / ${c.members.length} completed</span>
+            </div>
+            <button class="btn white full" style="margin-top:12px" onclick="showToast('In production, this opens the group ABA PayWay / KHQR link.')">💳 Pay via Payment Link (Demo)</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>My Savings (Preview as ${esc(me.name)})</span>
+              <span class="pill ${me.done?'success':me.shortfall>0?'warning':'accent'}">${me.done?'Goal Reached':me.shortfall>0?'On Track / +$'+money(me.shortfall)+' to catch up':'On Track'}</span>
+            </div>
+            <div class="row">
+              <div><b>$${money(me.paid)}</b> <span class="muted">saved of $${money(me.goal)}</span></div>
+              <b style="font-size:18px">${me.pct}%</b>
+            </div>
+            <div class="track subtle"><div class="fill ${me.done?'success':'accent'}" style="width:${me.pct}%"></div></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Members</div><div class="kpi-value">${c.members.length}</div></div>
+            <div class="kpi"><div class="kpi-label">Behind</div><div class="kpi-value" style="color:var(--warning)">${c.behindCount}</div></div>
+            <div class="kpi"><div class="kpi-label">Weekly Goal</div><div class="kpi-value">$${money(state.trip.weekly)}</div></div>
+            <div class="kpi"><div class="kpi-label">Unmatched</div><div class="kpi-value" style="color:${c.unmatched?'var(--danger)':'var(--success)'}">${c.unmatched}</div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Top Savers</span>
+              <button class="btn secondary sm" onclick="state.tab='ranking';render()">View All</button>
+            </div>
+            <div class="list">
+              ${c.ranking.slice(0,5).map((m,i)=>`
+                <div class="item">
+                  <span class="badge">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span>
+                  <div class="item-main">
+                    <div class="item-name">${esc(fmtName(m.name))} ${m.id===me.id?'<span class="pill accent">You</span>':''}</div>
+                    <div class="track subtle"><div class="fill ${m.done?'success':'accent'}" style="width:${m.pct}%"></div></div>
+                  </div>
+                  <b>$${money(m.paid)}</b>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'sheet') {
+        const q = state.sheetSearch.toLowerCase();
+        const rows = c.members.filter(m => !q || m.name.toLowerCase().includes(q));
+        body += `
+          <div class="card">
+            <div class="card-title">
+              <span>Weekly Savings Sheet (${rows.length})</span>
+              <button class="btn sm" onclick="downloadCsv()">⬇ CSV</button>
+            </div>
+            <input value="${esc(state.sheetSearch)}" oninput="state.sheetSearch=this.value;render()" placeholder="Search member name…" style="margin-bottom:10px" />
+            <div class="sheet-wrap">
+              <table>
+                <thead><tr>
+                  <th class="sticky">Member</th><th>Paid</th><th>Goal</th><th>Due</th>
+                  ${[1,2,3,4,5,6].map(w=>`<th class="${w===state.currentWeek?'cur':''}">W${w}</th>`).join('')}
+                </tr></thead>
+                <tbody>
+                  ${rows.map(m=>`<tr>
+                    <td class="sticky"><b>${esc(m.name)}</b></td>
+                    <td class="${m.done?'has':''}"><b>$${money(m.paid)}</b></td>
+                    <td class="muted">$${money(m.goal)}</td>
+                    <td style="color:${m.shortfall>0?'var(--warning)':'var(--success)'};font-weight:700">${m.done?'✓':'$'+money(m.shortfall)}</td>
+                    ${[1,2,3,4,5,6].map(w=>`<td class="${m.weeks[w]?'has':'muted'} ${w===state.currentWeek?'cur':''}">${m.weeks[w]?money(m.weeks[w]):'·'}</td>`).join('')}
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="item-sub" style="margin-top:8px">All weekly totals &amp; shortfalls compute automatically from the transaction ledger — zero manual formulas to break.</div>
+          </div>
+        `;
+      } else if (state.tab === 'ranking') {
+        body += `
+          <div class="card">
+            <div class="card-title">
+              <span>Trip Leaderboard</span>
+              <span class="pill">${state.settings.rankingMode === 'percent' ? 'By % Goal' : 'By $ Saved'}</span>
+            </div>
+            <div class="list">
+              ${c.ranking.map((m,i)=>`
+                <div class="item">
+                  <span class="badge">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span>
+                  <div class="item-main">
+                    <div class="item-name">${esc(fmtName(m.name))} ${m.id===me.id?'<span class="pill accent">You</span>':''}</div>
+                    <div class="track subtle"><div class="fill ${m.done?'success':'accent'}" style="width:${m.pct}%"></div></div>
+                  </div>
+                  <div style="text-align:right">
+                    <b>$${money(m.paid)}</b>
+                    <div class="item-sub">${m.done?'✅ Done':m.pct+'%'}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'payments') {
+        const list = [...state.txs].reverse();
+        body += `
+          <div class="card">
+            <div class="card-title"><span>Recent Payments (${list.length})</span><span class="pill success">Live Ledger</span></div>
+            <div class="list">
+              ${list.map(tx=>{
+                const m = state.members.find(x=>x.id===tx.mid);
+                return `<div class="item">
+                  <div class="item-main">
+                    <div class="item-name">${esc(m ? m.name : tx.sender)} ${!m?'<span class="pill danger">Unmatched</span>':''}</div>
+                    <div class="item-sub">${tx.date} · W${tx.week} · ${esc(tx.bank)} · #${esc(tx.trxId)}</div>
+                  </div>
+                  <div style="text-align:right">
+                    <b style="color:var(--success)">+$${money(usdOf(tx))}</b>
+                    ${tx.curr!=='USD'?`<div class="item-sub">${tx.amt.toLocaleString()} ${tx.curr}</div>`:''}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'admin') {
+        body += `
+          <div class="card">
+            <div class="card-title"><span>Hybrid Relay Status (Simulated)</span><span class="pill success">Healthy</span></div>
+            <div class="row" style="font-size:12px">
+              <span><span class="dot"></span>Receipt Listener: <b>Online</b></span>
+              <span><span class="dot"></span>SMTP Worker: <b>Online</b></span>
+            </div>
+          </div>
+          <div class="chips">
+            ${[['trips','Trip'],['members','Members'],['pay','Payments ('+c.unmatched+')'],['remind','Reminders'],['settings','Settings']].map(([k,l])=>
+              `<button class="chip ${state.adminTab===k?'active':''}" onclick="state.adminTab='${k}';render()">${l}</button>`
+            ).join('')}
+          </div>
+        `;
+
+        if (state.adminTab === 'trips') {
+          body += `
+            <div class="card">
+              <div class="card-title"><span>Active Trip Settings</span></div>
+              <div class="grid">
+                <div><label class="fl">Trip Name</label><input id="t_name" value="${esc(state.trip.name)}" /></div>
+                <div class="grid2">
+                  <div><label class="fl">Goal (USD)</label><input id="t_goal" type="number" value="${state.trip.goal}" /></div>
+                  <div><label class="fl">Weekly Target ($)</label><input id="t_week" type="number" step="0.5" value="${state.trip.weekly}" /></div>
+                </div>
+                <div class="grid2">
+                  <div><label class="fl">KHR / $1 Rate</label><input id="t_rate" type="number" value="${state.trip.rate}" /></div>
+                  <div><label class="fl">Current Week</label><input id="t_cur" type="number" min="1" max="20" value="${state.currentWeek}" /></div>
+                </div>
+                <button class="btn full" onclick="
+                  state.trip.name=document.getElementById('t_name').value||state.trip.name;
+                  state.trip.goal=Math.max(1,Number(document.getElementById('t_goal').value)||50);
+                  state.trip.weekly=Math.max(0.5,Number(document.getElementById('t_week').value)||5);
+                  state.trip.rate=Math.max(100,Number(document.getElementById('t_rate').value)||4000);
+                  state.currentWeek=Math.max(1,Number(document.getElementById('t_cur').value)||1);
+                  render();showToast('Trip updated!');">Save Trip</button>
+              </div>
+            </div>
+          `;
+        } else if (state.adminTab === 'members') {
+          body += `
+            <div class="card">
+              <div class="card-title"><span>Add Demo Member</span></div>
+              <div class="grid2">
+                <input id="m_name" placeholder="Full name" />
+                <input id="m_goal" type="number" placeholder="Custom goal (opt)" />
+              </div>
+              <button class="btn full" style="margin-top:8px" onclick="
+                const n=document.getElementById('m_name').value.trim();
+                if(!n){showToast('Enter a name first');return;}
+                const g=Number(document.getElementById('m_goal').value)||null;
+                state.members.push({id:state.nextId++,name:n,email:n.toLowerCase().replace(/[^a-z]/g,'')+'@example.com',tg:'@'+n.toLowerCase().split(' ')[0]+'_demo',customGoal:g});
+                render();showToast('Added '+n+'!');">Add Member</button>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Roster (${c.members.length})</span></div>
+              <div class="list">
+                ${c.members.map(m=>`<div class="item">
+                  <div class="item-main">
+                    <div class="item-name">${esc(m.name)}</div>
+                    <div class="item-sub">$${money(m.paid)} / $${money(m.goal)} · ${esc(m.tg)}</div>
+                  </div>
+                  <button class="btn secondary sm" onclick="showToast('Simulated reminder sent to ${esc(m.name)}!')">Remind</button>
+                </div>`).join('')}
+              </div>
+            </div>
+          `;
+        } else if (state.adminTab === 'pay') {
+          body += `
+            <div class="card">
+              <div class="card-title"><span>Record Demo Payment</span></div>
+              <div class="grid">
+                <select id="p_mid">${state.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select>
+                <div class="grid2">
+                  <input id="p_amt" type="number" step="0.01" placeholder="Amount (e.g. 10)" />
+                  <select id="p_curr"><option value="USD">USD</option><option value="KHR">KHR</option></select>
+                </div>
+                <button class="btn full" onclick="
+                  const mid=Number(document.getElementById('p_mid').value);
+                  const amt=Number(document.getElementById('p_amt').value);
+                  const curr=document.getElementById('p_curr').value;
+                  if(!amt||amt<=0){showToast('Enter a valid amount');return;}
+                  state.txs.push({id:state.nextId++,mid,week:state.currentWeek,date:'2026-12-19',amt,curr,bank:'Manual (Demo)',sender:'ADMIN',trxId:'DEMO'+state.nextId});
+                  render();showToast('Payment recorded!');">Save Payment</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Unmatched Queue (${c.unmatched})</span></div>
+              <div class="list">
+                ${state.txs.filter(t=>!t.mid).map(tx=>`<div class="item" style="flex-direction:column;align-items:stretch">
+                  <div class="row"><b>${esc(tx.sender)}</b><b style="color:var(--success)">+$${money(usdOf(tx))}</b></div>
+                  <div class="row" style="margin-top:6px">
+                    <select onchange="if(this.value){const t=state.txs.find(x=>x.id===${tx.id});t.mid=Number(this.value);render();showToast('Matched!');}">
+                      <option value="">Assign to member…</option>
+                      ${state.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>`).join('') || '<div class="muted" style="text-align:center;padding:12px">✅ All payments matched!</div>'}
+              </div>
+            </div>
+          `;
+        } else if (state.adminTab === 'remind') {
+          const behind = c.members.filter(m => !m.done && m.shortfall >= 0.05);
+          body += `
+            <div class="card">
+              <div class="card-title"><span>Reminder Preview</span><span class="pill warning">${behind.length} behind</span></div>
+              <div class="note-box">
+                <b>Simulated Group Message:</b><br/>
+                🔔 <b>${esc(state.trip.name)}</b> — Week ${state.currentWeek} check.<br/>
+                ${behind.length ? behind.map(m=>`• ${esc(m.name)} (${esc(m.tg)}): $${money(m.paid)} saved (shortfall <b>$${money(m.shortfall)}</b>)`).join('<br/>') : '🎉 Everyone is caught up!'}
+              </div>
+              <div class="grid2" style="margin-top:10px">
+                <button class="btn secondary" onclick="showToast('Simulated HTML test email queued!')">Test Email</button>
+                <button class="btn" onclick="showToast('Simulated ${behind.length} reminder(s) sent!')">Send All</button>
+              </div>
+            </div>
+          `;
+        } else if (state.adminTab === 'settings') {
+          body += `
+            <div class="card">
+              <div class="card-title"><span>Global System Settings (Demo)</span></div>
+              <div class="grid">
+                <div class="grid2">
+                  <div><label class="fl">Ranking Mode</label>
+                    <select onchange="state.settings.rankingMode=this.value;render()">
+                      <option value="total" ${state.settings.rankingMode==='total'?'selected':''}>Total Saved ($)</option>
+                      <option value="percent" ${state.settings.rankingMode==='percent'?'selected':''}>Goal Progress (%)</option>
+                    </select>
+                  </div>
+                  <div><label class="fl">Name Privacy</label>
+                    <select onchange="state.settings.nameMode=this.value;render()">
+                      <option value="full" ${state.settings.nameMode==='full'?'selected':''}>Full Name</option>
+                      <option value="initials" ${state.settings.nameMode==='initials'?'selected':''}>Initials</option>
+                      <option value="first" ${state.settings.nameMode==='first'?'selected':''}>First Name</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid2">
+                  <div><label class="fl">Min USD Threshold</label><input type="number" step="0.01" value="${state.settings.minUsd}" onchange="state.settings.minUsd=Number(this.value)" /></div>
+                  <div><label class="fl">Min KHR Threshold</label><input type="number" step="100" value="${state.settings.minKhr}" onchange="state.settings.minKhr=Number(this.value)" /></div>
+                </div>
+                <label style="font-size:12px"><input type="checkbox" ${state.settings.celebration?'checked':''} onchange="state.settings.celebration=this.checked;showToast('Saved!')" /> Post 100% celebration alert</label>
+                <label style="font-size:12px"><input type="checkbox" ${state.settings.allowForwarded?'checked':''} onchange="state.settings.allowForwarded=this.checked;showToast('Saved!')" /> Allow admin-forwarded group receipts</label>
+                <div class="note-box">In production, these settings sync automatically to the bot and relay with zero restarts.</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      app.innerHTML = body;
+      document.getElementById('nav').innerHTML = [
+        ['overview','🏠','Overview'],
+        ['sheet','📊','Sheet'],
+        ['ranking','🏆','Ranking'],
+        ['payments','🧾','Payments'],
+        ['admin','🛡','Admin'],
+      ].map(([k,ico,lbl])=>`<button class="${state.tab===k?'active':''}" onclick="state.tab='${k}';render()"><span class="ico">${ico}</span><span>${lbl}</span></button>`).join('');
+    }
+    render();
+  </script>
+</body>
+</html>

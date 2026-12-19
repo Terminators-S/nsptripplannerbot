@@ -1,0 +1,22 @@
+Copyright (c) 2026 NSPTripPlannerBot Author. All Rights Reserved.
+
+This repository contains public documentation, architecture explanations, visual
+assets, and an interactive browser-based demo for showcase purposes only.
+
+1. Proprietary Software: The underlying backend, Telegram bot, Mini App source
+   code, and companion relay service are NOT open source and are NOT included
+   in this repository. No license is granted to copy, modify, host, sublicense,
+   reverse-engineer, or redistribute the proprietary software or its assets
+   without prior written permission from the copyright holder.
+
+2. Demo & Documentation Use: You may view this documentation and interact with
+   the hosted demo strictly for evaluation and personal informational purposes.
+
+3. Trademarks: All third-party names, logos, and trademarks (including Telegram,
+   ABA Bank, and ABA PayWay) belong to their respective owners. This project is
+   independent and not affiliated with or endorsed by those organizations.
+
+4. No Warranty: THE DOCUMENTATION AND DEMO ARE PROVIDED "AS IS", WITHOUT
+   WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NONINFRINGEMENT.
