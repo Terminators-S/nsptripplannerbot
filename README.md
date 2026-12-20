@@ -9,7 +9,7 @@
 [![Live Interactive Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now%20(No%20Login)-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white)](https://terminators-s.github.io/nsptripplannerbot/)
 [![Telegram Mini App](https://img.shields.io/badge/Platform-Telegram%20Bot%20%2B%20Mini%20App-0088cc?style=for-the-badge&logo=telegram&logoColor=white)](https://terminators-s.github.io/nsptripplannerbot/)
 [![Languages](https://img.shields.io/badge/Language-ខ្មែរ%20%7C%20English-10b981?style=for-the-badge)](https://terminators-s.github.io/nsptripplannerbot/)
-[![License](https://img.shields.io/badge/Source-Private%20%2F%20All%20Rights%20Reserved-334155?style=for-the-badge)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 > **Want this for your class, club, or team?** [Request Access](../../issues/new?template=request_access.md) · [Explore Interactive Demo](https://terminators-s.github.io/nsptripplannerbot/)
 
@@ -77,7 +77,7 @@ flowchart LR
   C -->|"Outbox + Live Progress Bar"| E["Styled HTML Email Delivery"]
 ```
 
-Deep dive: [ARCHITECTURE.md](ARCHITECTURE.md) · [FEATURES.md](FEATURES.md) · [CHANGELOG.md](CHANGELOG.md)
+Deep dive: [ARCHITECTURE.md](ARCHITECTURE.md) · [METHODOLOGY.md](METHODOLOGY.md) · [FEATURES.md](FEATURES.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
@@ -100,6 +100,6 @@ Test every view — **Overview**, **Weekly Sheet**, **Leaderboard**, **Payments*
 
 ## License & Disclaimers
 
-- **Proprietary / All Rights Reserved** — see [LICENSE](LICENSE), [TERMS.md](TERMS.md), and [PRIVACY.md](PRIVACY.md).
+- **MIT License (Showcase & Demo)** — showcase docs, architecture diagrams, and interactive demo are licensed under [MIT](LICENSE); production backend/bot source remains private ([TERMS.md](TERMS.md), [PRIVACY.md](PRIVACY.md)).
 - **No Custody of Funds** — NSPTripPlannerBot is strictly a tracking, reconciliation, and reminder platform. It never holds, receives, or transfers money.
 - **Independent Product** — Not affiliated with or endorsed by Telegram or ABA Bank. All trademarks belong to their respective owners.
